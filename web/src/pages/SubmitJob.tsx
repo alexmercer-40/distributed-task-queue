@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react'
 import { api } from '../api'
 
 const SAMPLE_PAYLOADS: Record<string, string> = {
-  send_email: JSON.stringify({ to: 'user@example.com', subject: 'Hello', body: 'World' }, null, 2),
-  webhook: JSON.stringify({ url: 'https://httpbin.org/post', method: 'POST', body: { test: true } }, null, 2),
-  delay: JSON.stringify({ seconds: 5, message: 'Test delay' }, null, 2),
-  fail_test: JSON.stringify({ message: 'Testing retries' }, null, 2),
+  send_email: JSON.stringify({ to: 'user@example.com', subject: 'Order Confirmed #1234', body: 'Your order has been confirmed and is being processed. Expected delivery: 3-5 business days.' }, null, 2),
+  webhook: JSON.stringify({ url: 'https://httpbin.org/post', method: 'POST', body: { event: 'order.completed', order_id: 1234 } }, null, 2),
+  web_scrape: JSON.stringify({ url: 'https://news.ycombinator.com' }, null, 2),
+  data_transform: JSON.stringify({ data: [23, 45, 12, 67, 34, 89, 56, 78, 11, 90, 43, 65, 32, 87, 54], operation: 'stats' }, null, 2),
+  text_analyze: JSON.stringify({ text: 'The quick brown fox jumps over the lazy dog. This is a sample text for analysis. Natural language processing enables computers to understand human language. The field has grown rapidly with advances in deep learning and transformer architectures. Modern NLP systems can translate, summarize, and generate text with remarkable accuracy.' }, null, 2),
+  image_process: JSON.stringify({ url: 'https://picsum.photos/800/600', action: 'analyze' }, null, 2),
+  report_generate: JSON.stringify({ title: 'Q4 Sales Report', type: 'sales' }, null, 2),
+  delay: JSON.stringify({ seconds: 5, message: 'Simulating long-running task' }, null, 2),
+  fail_test: JSON.stringify({ message: 'Testing retry with exponential backoff' }, null, 2),
 }
 
 export default function SubmitJob() {

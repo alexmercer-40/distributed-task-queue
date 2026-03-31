@@ -34,3 +34,6 @@ Thumbs.db
 # Frontend dependencies (rebuild with npm install)
 web/node_modules/
 web/dist/
+
+# Generated output (emails, reports from demo runs)
+output/

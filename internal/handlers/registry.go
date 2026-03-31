@@ -24,11 +24,15 @@ func NewRegistry() *Registry {
 		handlers: make(map[string]Handler),
 	}
 
-	// Register built-in handlers
 	r.Register("send_email", &EmailHandler{})
 	r.Register("webhook", &WebhookHandler{})
+	r.Register("web_scrape", &WebScrapeHandler{})
+	r.Register("data_transform", &DataTransformHandler{})
+	r.Register("text_analyze", &TextAnalyzeHandler{})
+	r.Register("image_process", &ImageProcessHandler{})
+	r.Register("report_generate", &ReportGenerateHandler{})
 	r.Register("delay", &DelayHandler{})
-	r.Register("fail_test", &FailTestHandler{}) // For testing retries
+	r.Register("fail_test", &FailTestHandler{})
 
 	return r
 }

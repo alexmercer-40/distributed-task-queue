@@ -43,6 +43,8 @@ func main() {
 	rateLimiter := ratelimit.NewLimiter(redisQueue.Client())
 	rateLimiter.SetLimit("send_email", 5)
 	rateLimiter.SetLimit("webhook", 10)
+	rateLimiter.SetLimit("web_scrape", 3)
+	rateLimiter.SetLimit("image_process", 5)
 
 	// WebSocket hub with Redis Pub/Sub for cross-instance event broadcast
 	wsHub := ws.NewHub(redisQueue.Client())
